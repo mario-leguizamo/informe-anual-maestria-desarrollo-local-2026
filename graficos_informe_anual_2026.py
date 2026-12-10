@@ -57,13 +57,13 @@ def leg(fig,items,y,x0=None):
 # Figura 1. Indicadores clave
 H=1.95; fig=plt.figure(figsize=(W,H)); ax=fig.add_axes([0,0,1,1]); ax.set_xlim(0,4); ax.set_ylim(0,2); ax.axis('off')
 K=[('3','cohortes\ncon módulos','VII, VIII y IX',R),('22','módulos\nregistrados','en tres ciclos',G1),('41','maestrantes\nmatriculados','en los ciclos activos',G1),('11','docentes','4 internos y 7 externos',G1),
-   ('17','graduados\nen 2026','con acta registrada',R),('56,7 %','mujeres','34 de 60 maestrantes',G1),('39,7','años de\nedad promedio','rango de 23 a 69 años',G1),('13','provincias\nde procedencia','53,3 % de la Zona 1',G1)]
+   ('17','graduados\nen 2026','con acta registrada',R),('1','proyecto de\nvinculación','32 directos y 128 indirectos',G1),('39,7','años de\nedad promedio','rango de 23 a 69 años',G1),('13','provincias\nde procedencia','53,3 % de la Zona 1',G1)]
 for i,(v,l,s,c) in enumerate(K):
     x=i%4; y=1-i//4
     ax.add_patch(FancyBboxPatch((x+0.05,y+0.06),0.90,0.88,boxstyle='round,pad=0,rounding_size=0.05',fc=c,ec=c,lw=1.7))
     ax.text(x+0.5,y+0.75,v,ha='center',va='center',fontsize=19,fontweight='bold',color='white')
     ax.text(x+0.5,y+0.43,l,ha='center',va='center',fontsize=8.6,fontweight='bold',linespacing=1.1,color='white')
-    ax.text(x+0.5,y+0.16,s,ha='center',va='center',fontsize=7.4,color='white',alpha=0.92)
+    ax.text(x+0.5,y+0.16,s,ha='center',va='center',fontsize=7.4 if len(s)<=24 else 6.6,color='white',alpha=0.92)
 save(fig,1)
 
 # Figura 2. Maestrantes matriculados por cohorte (pictograma)
