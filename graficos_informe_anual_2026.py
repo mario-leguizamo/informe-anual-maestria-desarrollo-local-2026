@@ -4,7 +4,8 @@ Facultad de Posgrado, Universidad Técnica del Norte (Ibarra, Ecuador)
 Informe: GAC-FP-DLP-L-2026-0001-INF. Corte de datos: 10 de diciembre de 2026.
 
 Autor: Ing. Mario Leguisamo, M.Sc, coordinador de la maestría.
-Uso:   python graficos_informe_anual_2026.py   (crea la carpeta "figuras" con once PNG)
+Lenguaje: Python (biblioteca matplotlib). No requiere R.
+Uso:   python graficos_informe_anual_2026.py   (crea la carpeta "figuras" con diez PNG)
 
 Paleta institucional: rojo UTN #da1a25, blanco y grises. Las barras usan un tema
 tipo ggplot2 (panel gris, cuadrícula blanca) y los pictogramas dibujan una figura
@@ -19,8 +20,8 @@ from matplotlib.path import Path
 R='#da1a25'; G1='#4d4d4d'; G2='#8c8c8c'; G3='#c2c2c2'; INK='#1a1a1a'; SUB='#555555'; GRID='#e7e7e7'
 plt.rcParams.update({'font.family':'Liberation Sans','font.size':9.5,'axes.edgecolor':'#c2c2c2','axes.linewidth':0.8,'text.color':INK,'axes.labelcolor':INK,'xtick.color':INK,'ytick.color':INK})
 W=5.2
-ORDEN={1:1,2:2,6:3,10:4,8:5,11:6,3:7,4:8,5:9,12:10,13:11}   # bloque del script -> número de figura en el informe
-NOMBRE={1: 'indicadores_clave', 2: 'maestrantes_por_cohorte', 3: 'modulos_por_docente', 4: 'admitidos_y_matriculados', 5: 'calificaciones_examen_complexivo', 6: 'estudios_de_caso', 7: 'maestrantes_por_sexo', 8: 'maestrantes_por_edad', 9: 'maestrantes_por_provincia', 10: 'beneficiarios_vinculacion', 11: 'memorandos_por_tipo'}
+ORDEN={1:1,2:2,6:3,10:4,8:5,11:6,3:7,4:8,5:9,12:10}   # bloque del script -> número de figura en el informe
+NOMBRE={1: 'indicadores_clave', 2: 'maestrantes_por_cohorte', 3: 'modulos_por_docente', 4: 'postulantes_admitidos', 5: 'calificaciones_examen_complexivo', 6: 'estudios_de_caso', 7: 'maestrantes_por_sexo', 8: 'maestrantes_por_edad', 9: 'maestrantes_por_provincia', 10: 'beneficiarios_vinculacion'}
 os.makedirs('figuras',exist_ok=True)
 def save(fig,n):
     k=ORDEN[n]; fig.savefig('figuras/figura_%d_%s.png'%(k,NOMBRE[k]),dpi=340,facecolor='white'); plt.close(fig)
@@ -113,23 +114,21 @@ for i,(n,mn,av,mx) in enumerate(C):
     ax.text(av,i+0.27,fmt(av,2),ha='center',va='bottom',fontsize=10,fontweight='bold',color=R)
 ax.set_yticks(range(3)); ax.set_yticklabels([c[0] for c in C]); ax.set_xlim(5.8,10.5); ax.set_ylim(-0.5,2.75); ax.set_xticks([6,7,8,9,10]); ax.xaxis.grid(True,color=GRID); clean(ax); ax.set_xlabel('Calificación (sobre 10 puntos)')
 save(fig,8)
-# Figura 4. Admitidos y matriculados en las convocatorias de 2026 (pictograma)
-H=2.0; fig=plt.figure(figsize=(W,H)); aw,ah=0.98,0.82; ax=fig.add_axes([0.01,0.17,aw,ah]); xs=29.6; ys=xs*(ah*H)/(aw*W); ax.set_xlim(-5.4,24.2); ax.set_ylim(0,ys); ax.axis('off')
+# Figura 4. Postulantes admitidos en las convocatorias de 2026 (pictograma)
+H=1.75; fig=plt.figure(figsize=(W,H)); aw,ah=0.98,0.80; ax=fig.add_axes([0.01,0.19,aw,ah]); xs=29.6; ys=xs*(ah*H)/(aw*W); ax.set_xlim(-5.4,24.2); ax.set_ylim(0,ys); ax.axis('off')
 gap=ys/2
-for r,(lab,adm,mat) in enumerate([('VIII cohorte',24,18),('IX cohorte',14,9)]):
-    y=ys-(r+1)*gap+0.75
-    ax.text(-5.3,y+1.25,lab,fontsize=9.5,color=SUB,va='center'); ax.text(-5.3,y+0.3,'%d de %d'%(mat,adm),fontsize=13,fontweight='bold',va='center')
-    for k in range(adm): person(ax,k+0.5,y,R if k<mat else G3,1.3)
-leg(fig,[(R,'Se matricularon: 27'),(G3,'No se matricularon: 11')],0.07,0.22)
+for r,(lab,adm) in enumerate([('VIII cohorte',24),('IX cohorte',14)]):
+    y=ys-(r+1)*gap+0.55
+    ax.text(-5.3,y+1.2,lab,fontsize=9.5,color=SUB,va='center'); ax.text(-5.3,y+0.3,str(adm),fontsize=15,fontweight='bold',va='center')
+    for k in range(adm): person(ax,k+0.5,y,R if r==0 else DG,1.3)
+leg(fig,[(R,'Convocatoria I-2026: 24 admitidos'),(DG,'Convocatoria II-2026: 14 admitidos')],0.08,0.10)
 save(fig,10)
 
-# Figura 6. Estudios de caso del examen complexivo (pictograma de organizaciones)
-def casa(ax,x,y,c,s=1.0):
-    ax.add_patch(PathPatch(Path([(x-0.3*s,y),(x-0.3*s,y+0.42*s),(x,y+0.72*s),(x+0.3*s,y+0.42*s),(x+0.3*s,y),(x-0.3*s,y)],[Path.MOVETO,Path.LINETO,Path.LINETO,Path.LINETO,Path.LINETO,Path.CLOSEPOLY]),color=c,lw=0))
-H=2.25; fig=plt.figure(figsize=(W,H)); aw,ah=0.98,0.82; ax=fig.add_axes([0.01,0.16,aw,ah]); xs=20.4; ys=xs*(ah*H)/(aw*W); ax.set_xlim(-0.2,20.2); ax.set_ylim(0,ys); ax.axis('off')
+# Figura 6. Estudios de caso del examen complexivo (matriz de círculos)
+H=1.45; fig=plt.figure(figsize=(W,H)); aw,ah=0.60,0.74; ax=fig.add_axes([0.20,0.24,aw,ah]); xs=20.0; ys=xs*(ah*H)/(aw*W); ax.set_xlim(0,20); ax.set_ylim(0,ys); ax.axis('off')
 gap=ys/4
-for k in range(79): casa(ax,(k%20)+0.5,ys-(k//20+1)*gap+0.25,R if k<43 else DG,1.25)
-leg(fig,[(R,'Imbabura: 43 organizaciones'),(DG,'Otras nueve provincias: 36')],0.07,0.16)
+for k in range(79): ax.add_patch(Circle(((k%20)+0.5,ys-(k//20+0.5)*gap),0.43,color=R if k<43 else DG,lw=0))
+leg(fig,[(R,'Imbabura: 43 organizaciones'),(DG,'Otras nueve provincias: 36')],0.10,0.16)
 save(fig,11)
 
 # Figura 10. Beneficiarios del proyecto de vinculación (pictograma)
@@ -139,11 +138,4 @@ for k in range(100): person(ax,(k%25)+0.5,ys-(k//25+1)*gap+0.2,R,1.25)
 leg(fig,[(R,'100 beneficiarios: meta del proyecto cumplida al 100 %')],0.06,0.24)
 save(fig,12)
 
-# Figura 11. Memorandos por tipo de gestión
-fig=plt.figure(figsize=(W,2.75)); ax=fig.add_axes([0.41,0.16,0.56,0.80])
-M=[('Cierre y pago de módulos',13),('Examen complexivo y titulación',10),('Apertura de aulas virtuales',7),('Trámites de maestrantes',5),('Contratación e invitación de docentes',5),('Admisión y apertura de cohorte',4),('Reportes y planificación',3)][::-1]
-ax.barh([m[0] for m in M],[m[1] for m in M],height=0.66,color=[R if m[1]==13 else DG for m in M])
-for i,m in enumerate(M): ax.text(m[1]+0.2,i,'%d (%s %%)'%(m[1],fmt(m[1]/47*100)),va='center',fontsize=8.8,fontweight='bold')
-ax.set_xlim(0,16.5); ax.set_xticks([0,5,10,15]); gg(ax,'x'); ax.tick_params(axis='y',labelsize=8.4); ax.set_xlabel('Número de memorandos (total: 47)')
-save(fig,13)
-print('Listo: 11 figuras en la carpeta figuras/')
+print('Listo: 10 figuras en la carpeta figuras/')
