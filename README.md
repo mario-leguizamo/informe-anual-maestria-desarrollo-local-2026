@@ -25,6 +25,10 @@ El script crea la carpeta `figuras/` con once imágenes PNG, numeradas igual que
 | 10 | `figura_10_beneficiarios_vinculacion.png` | Beneficiarios del proyecto de vinculación con la sociedad |
 | 11 | `figura_11_memorandos_por_tipo.png` | Memorandos emitidos por la coordinación, por tipo de gestión |
 
+## Reutilización
+
+El código es de libre uso para los coordinadores de otros programas: basta descargar el script, cambiar los datos de cada figura por los del programa propio y ejecutarlo. La paleta, el tema de las barras y los pictogramas se conservan.
+
 ## Datos y diseño
 
 - Corte de los datos: 10 de diciembre de 2026.
