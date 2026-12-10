@@ -16,7 +16,7 @@ El script crea la carpeta `figuras/` con diez imágenes PNG, numeradas igual que
 | 1 | `figura_1_indicadores_clave.png` | Indicadores clave de la maestría, año 2026 |
 | 2 | `figura_2_maestrantes_por_cohorte.png` | Maestrantes matriculados por cohorte |
 | 3 | `figura_3_modulos_por_docente.png` | Módulos por docente en los ciclos activos |
-| 4 | `figura_4_postulantes_admitidos.png` | Postulantes admitidos en las dos convocatorias |
+| 4 | `figura_4_admitidos_y_matriculados.png` | Postulantes admitidos y maestrantes matriculados, por cohorte |
 | 5 | `figura_5_calificaciones_examen_complexivo.png` | Calificaciones del examen complexivo de la VI cohorte |
 | 6 | `figura_6_estudios_de_caso.png` | Estudios de caso del examen complexivo, por ubicación de la organización |
 | 7 | `figura_7_maestrantes_por_sexo.png` | Maestrantes con actividad en 2026, por sexo |

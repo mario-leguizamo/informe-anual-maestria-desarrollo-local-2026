@@ -21,7 +21,7 @@ R='#da1a25'; G1='#4d4d4d'; G2='#8c8c8c'; G3='#c2c2c2'; INK='#1a1a1a'; SUB='#5555
 plt.rcParams.update({'font.family':'Liberation Sans','font.size':9.5,'axes.edgecolor':'#c2c2c2','axes.linewidth':0.8,'text.color':INK,'axes.labelcolor':INK,'xtick.color':INK,'ytick.color':INK})
 W=5.2
 ORDEN={1:1,2:2,6:3,10:4,8:5,11:6,3:7,4:8,5:9,12:10}   # bloque del script -> número de figura en el informe
-NOMBRE={1: 'indicadores_clave', 2: 'maestrantes_por_cohorte', 3: 'modulos_por_docente', 4: 'postulantes_admitidos', 5: 'calificaciones_examen_complexivo', 6: 'estudios_de_caso', 7: 'maestrantes_por_sexo', 8: 'maestrantes_por_edad', 9: 'maestrantes_por_provincia', 10: 'beneficiarios_vinculacion'}
+NOMBRE={1: 'indicadores_clave', 2: 'maestrantes_por_cohorte', 3: 'modulos_por_docente', 4: 'admitidos_y_matriculados', 5: 'calificaciones_examen_complexivo', 6: 'estudios_de_caso', 7: 'maestrantes_por_sexo', 8: 'maestrantes_por_edad', 9: 'maestrantes_por_provincia', 10: 'beneficiarios_vinculacion'}
 os.makedirs('figuras',exist_ok=True)
 def save(fig,n):
     k=ORDEN[n]; fig.savefig('figuras/figura_%d_%s.png'%(k,NOMBRE[k]),dpi=340,facecolor='white'); plt.close(fig)
@@ -114,14 +114,17 @@ for i,(n,mn,av,mx) in enumerate(C):
     ax.text(av,i+0.27,fmt(av,2),ha='center',va='bottom',fontsize=10,fontweight='bold',color=R)
 ax.set_yticks(range(3)); ax.set_yticklabels([c[0] for c in C]); ax.set_xlim(5.8,10.5); ax.set_ylim(-0.5,2.75); ax.set_xticks([6,7,8,9,10]); ax.xaxis.grid(True,color=GRID); clean(ax); ax.set_xlabel('Calificación (sobre 10 puntos)')
 save(fig,8)
-# Figura 4. Postulantes admitidos en las convocatorias de 2026 (pictograma)
-H=1.75; fig=plt.figure(figsize=(W,H)); aw,ah=0.98,0.80; ax=fig.add_axes([0.01,0.19,aw,ah]); xs=29.6; ys=xs*(ah*H)/(aw*W); ax.set_xlim(-5.4,24.2); ax.set_ylim(0,ys); ax.axis('off')
-gap=ys/2
-for r,(lab,adm) in enumerate([('VIII cohorte',24),('IX cohorte',14)]):
-    y=ys-(r+1)*gap+0.55
-    ax.text(-5.3,y+1.2,lab,fontsize=9.5,color=SUB,va='center'); ax.text(-5.3,y+0.3,str(adm),fontsize=15,fontweight='bold',va='center')
-    for k in range(adm): person(ax,k+0.5,y,R if r==0 else DG,1.3)
-leg(fig,[(R,'Convocatoria I-2026: 24 admitidos'),(DG,'Convocatoria II-2026: 14 admitidos')],0.08,0.10)
+# Figura 4. Admitidos y matriculados en las convocatorias de 2026, por cohorte (pictograma)
+H=2.55; fig=plt.figure(figsize=(W,H)); aw,ah=0.98,0.86; ax=fig.add_axes([0.01,0.13,aw,ah]); xs=32.5; ys=xs*(ah*H)/(aw*W); ax.set_xlim(-8.3,24.2); ax.set_ylim(0,ys); ax.axis('off')
+gap=ys/4.5
+rows=[('VIII cohorte','Admitidos',24,DG,0),('', 'Matriculados',18,R,1),('IX cohorte','Admitidos',14,DG,2.5),('', 'Matriculados',9,R,3.5)]
+for coh,lab,n,c,pos in rows:
+    y=ys-(pos+1)*gap+0.25
+    if coh: ax.text(-8.2,y-0.35*gap,coh,fontsize=10.5,fontweight='bold',va='center')
+    ax.text(-3.9,y+0.5,'%s: %d'%(lab,n),fontsize=9,color=INK,va='center',ha='left')
+    for k in range(n): person(ax,k+3.6,y,c,1.2)
+ax.set_xlim(-8.3,28.2)
+leg(fig,[(DG,'Postulantes admitidos: 38'),(R,'Maestrantes matriculados: 27')],0.06,0.20)
 save(fig,10)
 
 # Figura 6. Estudios de caso del examen complexivo (matriz de círculos)
