@@ -1,6 +1,6 @@
 # Informe anual de gestión 2026 · Maestría en Desarrollo Local (UTN)
 
-Código en Python (no en R) de las diez figuras del **Informe anual de gestión 2026** de la Maestría en Desarrollo Local, mención Proyectos de Economía Social y Solidaria, de la Facultad de Posgrado de la Universidad Técnica del Norte (código del informe: GAC-FP-DLP-L-2026-0001-INF).
+Código en Python (no en R) de las nueve figuras del **Informe anual de gestión 2026** de la Maestría en Desarrollo Local, mención Proyectos de Economía Social y Solidaria, de la Facultad de Posgrado de la Universidad Técnica del Norte (código del informe: GAC-FP-DLP-L-2026-0001-INF).
 
 ## Cómo reproducir las figuras
 
@@ -9,7 +9,7 @@ pip install -r requirements.txt
 python graficos_informe_anual_2026.py
 ```
 
-El script crea la carpeta `figuras/` con diez imágenes PNG, numeradas igual que en el informe.
+El script crea la carpeta `figuras/` con nueve imágenes PNG, numeradas igual que en el informe.
 
 | Figura | Archivo | Qué muestra |
 |---|---|---|
@@ -22,7 +22,6 @@ El script crea la carpeta `figuras/` con diez imágenes PNG, numeradas igual que
 | 7 | `figura_7_maestrantes_por_sexo.png` | Maestrantes con actividad en 2026, por sexo |
 | 8 | `figura_8_maestrantes_por_edad.png` | Maestrantes con actividad en 2026, por rango de edad |
 | 9 | `figura_9_maestrantes_por_provincia.png` | Maestrantes con actividad en 2026, por provincia |
-| 10 | `figura_10_beneficiarios_vinculacion.png` | Beneficiarios del proyecto de vinculación con la sociedad |
 
 ## Reutilización
 
