@@ -4,7 +4,7 @@ Facultad de Posgrado, Universidad Técnica del Norte (Ibarra, Ecuador)
 Informe: GAC-FP-DLP-L-2026-0001-INF. Corte de datos: 10 de diciembre de 2026.
 
 Autor: Ing. Mario Leguisamo, M.Sc, coordinador de la maestría.
-Uso:   python graficos_informe_anual_2026.py   (crea la carpeta "figuras" con ocho PNG)
+Uso:   python graficos_informe_anual_2026.py   (crea la carpeta "figuras" con siete PNG)
 
 Paleta institucional: rojo UTN #da1a25, blanco y grises. Las barras usan un tema
 tipo ggplot2 (panel gris, cuadrícula blanca). Los datos son totales agregados:
@@ -18,8 +18,8 @@ from matplotlib.path import Path
 R='#da1a25'; G1='#4d4d4d'; G2='#8c8c8c'; G3='#c2c2c2'; INK='#1a1a1a'; SUB='#555555'; GRID='#e7e7e7'
 plt.rcParams.update({'font.family':'Liberation Sans','font.size':9.5,'axes.edgecolor':'#c2c2c2','axes.linewidth':0.8,'text.color':INK,'axes.labelcolor':INK,'xtick.color':INK,'ytick.color':INK})
 W=5.2
-ORDEN={1:1,2:2,6:3,7:4,8:5,3:6,4:7,5:8}   # bloque del script -> número de figura en el informe
-NOMBRE={1:'indicadores_clave',2:'maestrantes_por_cohorte',3:'modulos_por_docente',4:'aprobacion_de_modulos',5:'calificaciones_examen_complexivo',6:'maestrantes_por_sexo',7:'maestrantes_por_edad',8:'maestrantes_por_provincia'}
+ORDEN={1:1,2:2,6:3,8:4,3:5,4:6,5:7}   # bloque del script -> número de figura en el informe
+NOMBRE={1:'indicadores_clave',2:'maestrantes_por_cohorte',3:'modulos_por_docente',4:'calificaciones_examen_complexivo',5:'maestrantes_por_sexo',6:'maestrantes_por_edad',7:'maestrantes_por_provincia'}
 os.makedirs('figuras',exist_ok=True)
 def save(fig,n):
     k=ORDEN[n]; fig.savefig('figuras/figura_%d_%s.png'%(k,NOMBRE[k]),dpi=340,facecolor='white'); plt.close(fig)
@@ -67,14 +67,14 @@ for r,(lab,n,c) in enumerate([('VII cohorte',14,G3),('VIII cohorte',18,G2),('IX 
     for k in range(n): person(ax,k+0.5,y,c,1.45)
 save(fig,2)
 
-# Figura 6. Maestrantes por sexo (pictograma)
+# Figura 5. Maestrantes por sexo (pictograma)
 H=1.95; fig=plt.figure(figsize=(W,H)); aw,ah=0.98,0.80; ax=fig.add_axes([0.01,0.19,aw,ah]); xs=20.4; ys=xs*(ah*H)/(aw*W); ax.set_xlim(-0.2,20.2); ax.set_ylim(0,ys); ax.axis('off')
 gap=ys/3
 for k in range(60): person(ax,(k%20)+0.5,ys-(k//20+1)*gap+0.15,R if k<34 else G2,1.3)
 leg(fig,[(R,'Mujeres: 34 (56,7 %)'),(G2,'Hombres: 26 (43,3 %)')],0.08,0.20)
 save(fig,3)
 
-# Figura 7. Maestrantes por rango de edad
+# Figura 6. Maestrantes por rango de edad
 fig=plt.figure(figsize=(W,2.95)); ax=fig.add_axes([0.10,0.12,0.88,0.77])
 lab=['Menos\nde 30','30 a 34','35 a 39','40 a 44','45 a 49','50 o más']; v=[8,13,12,7,11,9]
 bars=ax.bar(range(6),v,width=0.7,color=[DG,R,R,R,DG,DG])
@@ -84,7 +84,7 @@ ax.set_ylabel('Número de maestrantes'); ax.set_xlabel('Rango de edad (años)')
 leg(fig,[(R,'De 30 a 44 años: 32 maestrantes'),(DG,'Otras edades: 28')],0.955,0.10)
 save(fig,4)
 
-# Figura 8. Maestrantes por provincia
+# Figura 7. Maestrantes por provincia
 fig=plt.figure(figsize=(W,3.7)); ax=fig.add_axes([0.20,0.12,0.77,0.80])
 P=[('Imbabura',19),('Pichincha',11),('Carchi',10),('Cotopaxi',3),('Esmeraldas',3),('Loja',3),('Azuay',2),('Chimborazo',2),('El Oro',2),('Tungurahua',2),('Guayas',1),('Manabí',1),('Pastaza',1)]
 Z={'Imbabura','Carchi','Esmeraldas'}; names=[p for p,_ in P][::-1]; vals=[n for _,n in P][::-1]
@@ -103,14 +103,7 @@ ax.set_xlim(0,5.7); ax.set_xticks(range(6)); gg(ax,'x'); ax.tick_params(axis='y'
 leg(fig,[(R,'Docentes internos: 4'),(DG,'Docentes externos: 7')],0.955,0.30)
 save(fig,6)
 
-# Figura 4. Aprobación de módulos por cohorte
-fig=plt.figure(figsize=(W,2.55)); ax=fig.add_axes([0.11,0.10,0.87,0.86])
-v=[99.4,92.9,100.0]; bars=ax.bar(['VI cohorte','VII cohorte','VIII cohorte'],v,width=0.55,color=[DG,DG,R])
-for b,x in zip(bars,v): ax.text(b.get_x()+b.get_width()/2,x+2,fmt(x)+' %',ha='center',fontsize=11,fontweight='bold')
-ax.set_ylim(0,114); ax.set_yticks([0,25,50,75,100]); gg(ax); ax.set_ylabel('Aprobación de módulos (%)')
-save(fig,7)
-
-# Figura 5. Calificaciones del examen complexivo, VI cohorte
+# Figura 4. Calificaciones del examen complexivo, VI cohorte
 fig=plt.figure(figsize=(W,2.15)); ax=fig.add_axes([0.33,0.20,0.63,0.76])
 C=[('Nota final',7.30,8.83,9.85),('Examen práctico (60 %)',6.50,8.81,9.88),('Examen teórico (40 %)',7.00,8.88,9.80)]
 for i,(n,mn,av,mx) in enumerate(C):
@@ -119,4 +112,4 @@ for i,(n,mn,av,mx) in enumerate(C):
     ax.text(av,i+0.27,fmt(av,2),ha='center',va='bottom',fontsize=10,fontweight='bold',color=R)
 ax.set_yticks(range(3)); ax.set_yticklabels([c[0] for c in C]); ax.set_xlim(5.8,10.5); ax.set_ylim(-0.5,2.75); ax.set_xticks([6,7,8,9,10]); ax.xaxis.grid(True,color=GRID); clean(ax); ax.set_xlabel('Calificación (sobre 10 puntos)')
 save(fig,8)
-print('Listo: 8 figuras en la carpeta figuras/')
+print('Listo: 7 figuras en la carpeta figuras/')
