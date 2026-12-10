@@ -121,15 +121,17 @@ for i,(n,mn,av,mx) in enumerate(C):
 ax.set_yticks(range(3)); ax.set_yticklabels([c[0] for c in C]); ax.set_xlim(5.8,10.5); ax.set_ylim(-0.5,2.75); ax.set_xticks([6,7,8,9,10]); gg(ax,'x'); ax.set_xlabel('Calificación (sobre 10 puntos)')
 save(fig,8)
 # Figura 4. Admitidos y matriculados en las convocatorias de 2026, por cohorte (pictograma)
-H=2.55; fig=plt.figure(figsize=(W,H)); aw,ah=0.98,0.86; ax=fig.add_axes([0.01,0.13,aw,ah]); xs=32.5; ys=xs*(ah*H)/(aw*W); ax.set_xlim(-8.3,24.2); ax.set_ylim(0,ys); ax.axis('off')
-gap=ys/4.5
-rows=[('VIII cohorte','Admitidos',24,DG,0),('', 'Matriculados',18,R,1),('IX cohorte','Admitidos',14,DG,2.5),('', 'Matriculados',9,R,3.5)]
-for coh,lab,n,c,pos in rows:
-    y=ys-(pos+1)*gap+0.25
-    if coh: ax.text(-8.2,y-0.35*gap,coh,fontsize=10.5,fontweight='bold',va='center')
-    ax.text(-3.9,y+0.5,'%s: %d'%(lab,n),fontsize=9,color=INK,va='center',ha='left')
-    for k in range(n): person(ax,k+3.6,y,c,1.2)
-ax.set_xlim(-8.3,28.2)
+H=2.3; fig=plt.figure(figsize=(W,H)); aw,ah=0.98,0.86; ax=fig.add_axes([0.01,0.13,aw,ah]); xs=31.0; ys=xs*(ah*H)/(aw*W); ax.set_xlim(-6.6,24.4); ax.set_ylim(0,ys); ax.axis('off')
+# un bloque por cohorte: título arriba y, debajo, las dos filas juntas (admitidos y matriculados)
+blk=ys/2
+for b,(coh,adm,mat) in enumerate([('VIII cohorte',24,18),('IX cohorte',14,9)]):
+    top=ys-b*blk
+    ax.text(-6.5,top-0.75,coh,fontsize=10.5,fontweight='bold',va='center')
+    ax.plot([-6.5,24.3],[top-1.35,top-1.35],color=G3,lw=0.8)
+    for r,(lab,n,c) in enumerate([('Admitidos',adm,DG),('Matriculados',mat,R)]):
+        y=top-2.75-r*1.25
+        ax.text(-6.5,y+0.42,'%s: %d'%(lab,n),fontsize=9,color=INK,va='center',ha='left')
+        for k in range(n): person(ax,k+0.5,y,c,1.15)
 leg(fig,[(DG,'Postulantes admitidos: 38'),(R,'Maestrantes matriculados: 27')],0.06,0.20)
 save(fig,10)
 
